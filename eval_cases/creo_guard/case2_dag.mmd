@@ -1,0 +1,46 @@
+flowchart TD
+    subgraph FEATURES
+        F0["10 DTM_RIGHT (DATUM)"]
+        F1["20 SKEL_AXIS (SKELETON)"]
+        F2["100 FEAT_HOUSING (EXTRUDE)"]
+        F3["110 FEAT_BEARING_BORE (HOLE)"]
+        F4["120 FEAT_MOUNT_HOLE (HOLE)"]
+        F5["130 FEAT_CHAMFER_1 (CHAMFER)"]
+        F6["140 FEAT_CALIPER_HOLE_1 (HOLE)"]
+        F7["150 FEAT_CALIPER_HOLE_2 (HOLE)"]
+        F0 --> F1
+        F0 --> F2
+        F1 --> F2
+        F1 --> F3
+        F2 --> F3
+        F0 --> F4
+        F2 --> F4
+        F0 --> F5
+        F2 --> F5
+        F1 --> F6
+        F2 --> F6
+        F1 --> F7
+        F2 --> F7
+    end
+    subgraph RELATIONS
+        R0["BEARING_DIA"]
+        R1["HOUSING_OD"]
+        R2["WALL_MIN"]
+        R3["MOUNT_HOLE_DIA"]
+        R4["CHAMFER_SIZE"]
+        R5["CALIPER_HOLE_DIA"]
+        R6["CALIPER_HOLE_SPACING"]
+        R7["WALL_THICKNESS"]
+        R8["CALIPER_HOLE_1_OFFSET"]
+        R9["CALIPER_HOLE_2_OFFSET"]
+        R10["ASSERT RADIAL_WALL"]
+        R11["ASSERT CALIPER_CLEARANCE"]
+        R0 --> R7
+        R1 --> R7
+        R6 --> R8
+        R6 --> R9
+        R2 --> R10
+        R7 --> R10
+        R5 --> R11
+        R6 --> R11
+    end

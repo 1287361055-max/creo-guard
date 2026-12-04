@@ -1,0 +1,18 @@
+/demo_raw.mp4
+# Local terminal capture includes the working directory.
+/astra_fail.png
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.venv/
+*.tmp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.env
+.env.local
+/audit_*.mmd
