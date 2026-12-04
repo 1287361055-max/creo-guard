@@ -37,6 +37,7 @@ python creo_auditor.py eval_cases/creo_guard/case2.prg --baseline eval_cases/upr
 
 ## 轨迹与演示
 
+- [统一对话归档](ai_trajectory/AI_TRANSCRIPT.md)收录 Gemini 架构对话与 Codex 从底座开发到人工审批的原始交互。
 - [开发与评测轨迹](ai_trajectory/README.md)收录人工纠偏、Git 记录、六段原始 JSON 与关键 Diff。
 - [实录视频](demo_final.mp4)记录原会话从报错、自修复到人工 `APPROVE` 放行的过程。[审批协议](SKILL.md)
 

@@ -12,6 +12,7 @@
 
 ## 文件索引
 
+- [统一对话归档](AI_TRANSCRIPT.md) · Gemini 四轮架构对话与 Codex 三阶段开发、评测原始记录
 - [策略与人工纠偏](01_strategy_human_steering.md) · 从改图需求到三层责任边界
 - [开发与 Git 记录](02_dev_and_git_trajectory.md) · 阶段 1 提交与基准自检
 - [Astra 对照组](03_eval_trajectories/baseline_astra_eval.md) · 三例原始输出与非法字段定位
