@@ -24,21 +24,25 @@ python creo_auditor.py eval_cases/creo_guard/case2.prg --baseline eval_cases/upr
 
 预期退出码依次为 `0 / 1 / 0`。第二条命令返回 `INVALID_PROGRAM`，定位到第 67 行的非法特征字段 `DIAMETER`。
 
-## 赛车立柱 A/B 实测
+## 赛车立柱三组横评实测
 
-两组使用同一基准、三项需求和评分器。结果取自对仓库六份候选文件的复测。[三题验收要求](eval_cases/queries.md)
+三组使用同一基准、三项需求和评分器。Astra 与 Sol 结果取自对仓库既有候选文件的复测，Kimi 结果为本次严格隔离裸跑的一次性审计输出。[三题验收要求](eval_cases/queries.md)
 
-| 生成协议（Medium） | 常规倒角 | 卡钳双孔 | 轴承扩孔 | 通过数 | 平均奖励 |
+| 生成协议 | 常规倒角 | 卡钳双孔 | 轴承扩孔 | 通过数 | 平均奖励 |
 | --- | --- | --- | --- | ---: | ---: |
-| GPT-6.2 Astra 裸跑 | PASS | FAIL | PASS | 2/3 | 0.67 |
+| GPT-6.2 Astra 裸跑 | PASS | FAIL（`INVALID_PROGRAM`） | PASS | 2/3 | 0.67 |
+| Kimi K3.1 Pro 进阶 裸跑 | PASS | PASS | PASS | 3/3 | 1.00 |
 | GPT-6.2 Sol + Creo-Guard | PASS | PASS | PASS | 3/3 | 1.00 |
+
+- **降本增效**：Sol 组确定性脚本以 0 Token 校验成本拦截 2 类违规并自修复，人工 `APPROVE` 放行，使低成本模型在工程规范与物理边界上稳定打平旗舰模型。
+- **基准饱和度**：当前三梯度基础集对 K3.1 Pro 已趋近饱和，验证了下一阶段向多特征耦合与真实脏数据扩展 Engineering RLVR 环境的必要性。
 
 [待补充：外部 CAD/CAE 专家双盲测试结果]
 
 ## 轨迹与演示
 
 - [统一对话归档](ai_trajectory/AI_TRANSCRIPT.md)收录 Gemini 架构对话与 Codex 从底座开发到人工审批的原始交互。
-- [开发与评测轨迹](ai_trajectory/README.md)收录人工纠偏、Git 记录、六段原始 JSON 与关键 Diff。
+- [开发与评测轨迹](ai_trajectory/README.md)收录人工纠偏、Git 记录、三组九段原始 JSON 与关键 Diff。
 - [实录视频](demo_final.mp4)记录原会话从报错、自修复到人工 `APPROVE` 放行的过程。[审批协议](SKILL.md)
 
 [MIT License](LICENSE)

@@ -16,4 +16,5 @@
 - [策略与人工纠偏](01_strategy_human_steering.md) · 从改图需求到三层责任边界
 - [开发与 Git 记录](02_dev_and_git_trajectory.md) · 阶段 1 提交与基准自检
 - [Astra 对照组](03_eval_trajectories/baseline_astra_eval.md) · 三例原始输出与非法字段定位
+- [Kimi K3.1 Pro 对照组](03_eval_trajectories/baseline_kimi_eval.md) · 严格隔离裸跑协议、三例原始 JSON 与 3/3 PASS 汇总
 - [Sol 实验组](03_eval_trajectories/creo_guard_sol_trajectory.md) · 负向复现、最终输出、变更与审批条件
